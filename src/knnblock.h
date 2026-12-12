@@ -17,8 +17,12 @@
 #include <stdint.h>
 
 /* πλευρά του tile: υπολογίζουμε το πολύ TILE x TILE αποστάσεις τη φορά.
- * Ο buffer G που δίνει ο caller πρέπει να έχει TILE*TILE doubles (8 MB). */
+ * Ο buffer G που δίνει ο caller πρέπει να έχει TILE*TILE doubles
+ * (1024: 8 MB, 256: 512 KB). Αλλάζει από τη μεταγλώττιση: -DTILE=256.
+ * Το #ifndef κρατά το 1024 μόνο αν δεν δόθηκε άλλη τιμή. */
+#ifndef TILE
 #define TILE 1024
+#endif
 
 /* άδειες λίστες για m σημεία: αποστάσεις +INFINITY, ids -1, ώστε οι
  * πρώτοι k υποψήφιοι να μπαίνουν σίγουρα */
