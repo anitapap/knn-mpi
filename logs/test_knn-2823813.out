@@ -1,0 +1,8 @@
+personal: n = 20000, d = 64, p = 1, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+2823813,0,personal,1,1,0,2.975
+personal: n = 20000, d = 64, p = 4, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+2823813,1,personal,1,4,0,0.807

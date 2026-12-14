@@ -1,0 +1,26 @@
+job 2823835: 128 tasks x 1 cpus on cn[35-38], ./knn256 personal
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        13.523    13.776    14.064
+#   compute                      10.578    12.972    13.976
+#   waiting in MPI_Waitall        0.036     0.793     3.268
+2823835,0,personal,1,128,0,14.064,normal,3.268,13.976,256,10.578,12.972,0.036,0.793
+# mode comm, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                         0.816     1.036     1.124
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        0.810     1.031     1.121
+2823835,1,personal,1,128,0,1.124,comm,1.121,0.000,256,0.000,0.000,0.810,1.031
+# mode comp, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        10.726    12.919    13.852
+#   compute                      10.726    12.919    13.852
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2823835,2,personal,1,128,0,13.852,comp,0.000,13.852,256,10.726,12.919,0.000,0.000
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2823835                      128   00:00:43               RUNNING 
+2823835.bat+        1         38   00:00:43               RUNNING 
+2823835.0         128        128   00:00:18      3084K  COMPLETED 
+2823835.1         128        128   00:00:05      3096K  COMPLETED 
+2823835.2         128        128   00:00:18      3100K  COMPLETED 

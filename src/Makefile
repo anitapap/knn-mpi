@@ -8,21 +8,32 @@ CFLAGS = -O3 -Wall
 LIBS = -lmatio -lhdf5 -lopenblas -lm
 
 # ο πρώτος στόχος είναι αυτός που χτίζει το σκέτο `make`
-all: knn knn256 test_block
+all: knn knn2 knn128 knn512 knn1024 test_block
 
 # στόχος: εξαρτήσεις. Αν αλλάξει κάποια, ξαναχτίζεται.
 # $@ = το όνομα του στόχου. Οι γραμμές εντολών ξεκινούν με TAB.
-knn: knn.c knnblock.c knnblock.h knnio.c knnio.h
+SRC = knn.c knnblock.c knnblock.h knnio.c knnio.h
+
+# το κανονικό πρόγραμμα: tile 256 (το default του knnblock.h)
+knn: $(SRC)
 	$(CC) $(CFLAGS) -o $@ knn.c knnblock.c knnio.c $(LIBS)
 
-# το ίδιο πρόγραμμα με tile 256 x 256 (G = 512 KB, χωράει στην L2 ενός πυρήνα)
-# -DTILE=256: σαν να γράφαμε #define TILE 256 πριν το knnblock.h
-knn256: knn.c knnblock.c knnblock.h knnio.c knnio.h
-	$(CC) $(CFLAGS) -DTILE=256 -o $@ knn.c knnblock.c knnio.c $(LIBS)
+# το ίδιο πρόγραμμα με άλλο tile, για τη σάρωση (tiles.sh).
+# -DTILE=128: σαν να γράφαμε #define TILE 128 πριν το knnblock.h
+knn128: $(SRC)
+	$(CC) $(CFLAGS) -DTILE=128 -o $@ knn.c knnblock.c knnio.c $(LIBS)
+knn512: $(SRC)
+	$(CC) $(CFLAGS) -DTILE=512 -o $@ knn.c knnblock.c knnio.c $(LIBS)
+knn1024: $(SRC)
+	$(CC) $(CFLAGS) -DTILE=1024 -o $@ knn.c knnblock.c knnio.c $(LIBS)
+
+# Part 2: κάθε απόσταση μία φορά, τετράδιο για όλα τα n, Reduce_scatter
+knn2: knn2.c knnsym.c knnsym.h knnblock.c knnblock.h knnio.c knnio.h
+	$(CC) $(CFLAGS) -o $@ knn2.c knnsym.c knnblock.c knnio.c $(LIBS)
 
 test_block: test_block.c knnblock.c knnblock.h
 	$(CC) $(CFLAGS) -o $@ test_block.c knnblock.c $(LIBS)
 
 clean:
-	rm -f knn knn256 test_block
+	rm -f knn knn2 knn128 knn256 knn512 knn1024 test_block
 .PHONY: all clean

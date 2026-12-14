@@ -1,4 +1,4 @@
-job,step,data,part,p,thread,total,mode,wait,comp,tile,comp_min,comp_avg,wait_min,wait_avg
+job,step,data,part,p,thread,total,mode,wait,comp,tile,comp_min,comp_avg,wait_min,wait_avg,ring,reduce
 2823820,0,personal,1,64,1,33.827,normal,6.730,33.822,1024,,,,
 2823820,1,personal,1,64,1,0.550,comm,0.548,0.000,1024,,,,
 2823820,2,personal,1,64,1,33.876,comp,0.000,33.875,1024,,,,

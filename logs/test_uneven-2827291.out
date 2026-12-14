@@ -1,0 +1,18 @@
+personal: n = 20000, d = 64, p = 1, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 1 processes)
+#   total                         3.008     3.008     3.008
+#   compute                       3.008     3.008     3.008
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827291,0,personal,1,1,0,3.008,normal,0.000,3.008,256,3.008,3.008,0.000,0.000
+personal: n = 20000, d = 64, p = 3, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 3 processes)
+#   total                         0.963     0.966     0.970
+#   compute                       0.943     0.950     0.963
+#   waiting in MPI_Waitall        0.007     0.015     0.020
+2827291,1,personal,1,3,0,0.970,normal,0.020,0.963,256,0.943,0.950,0.007,0.015
+[2026-12-14T18:47:51.005] error: *** STEP 2827291.2 ON cn17 CANCELLED AT 2026-12-14T18:47:51 DUE TO TIME LIMIT ***
+[2026-12-14T18:47:51.006] error: *** JOB 2827291 ON cn17 CANCELLED AT 2026-12-14T18:47:51 DUE TO TIME LIMIT ***

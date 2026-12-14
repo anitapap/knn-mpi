@@ -35,7 +35,7 @@ static void share(int64_t n, int r, int p, int64_t *first, int64_t *m) {
 
 static void usage(int rank) {
   if (rank == 0)
-    fprintf(stderr, "usage: knn mnist|sift1m|gist1m|personal [-n N] [-m normal|comp|comm]\n");
+    fprintf(stderr, "usage: knn mnist|sift1m|gist1m|personal|ties [-n N] [-m normal|comp|comm]\n");
   MPI_Abort(MPI_COMM_WORLD, 1);
 }
 
@@ -84,6 +84,15 @@ int main(int argc, char **argv) {
     d = 64;
     share(n, rank, p, &first, &m);
     X = personal_share(AEM, n, d, first, m);
+  } else if (strcmp(data, "ties") == 0) {
+    /* τεστ ισοπαλιών: συντεταγμένες 0, 1, 2 σε d = 8. Οι αποστάσεις είναι
+     * μικροί ακέραιοι, υπολογίζονται ΑΚΡΙΒΩΣ με κάθε σειρά πράξεων, και
+     * υπάρχουν πολλές ακριβείς ισοπαλίες (και διπλά σημεία, απόσταση 0). */
+    n = n_arg > 0 ? n_arg : 20000;
+    d = 8;
+    share(n, rank, p, &first, &m);
+    X = personal_share(AEM, n, d, first, m);
+    for (int64_t t = 0; t < m * d; t++) X[t] = floor(3 * X[t]);
   } else {
     char file[256];
     snprintf(file, sizeof file, "/mnt/apps/share/pds-data/%s.mat", data);
@@ -174,7 +183,11 @@ int main(int argc, char **argv) {
 
     if (rank == 0) {
       double checksum = 0;
-      for (int64_t t = 0; t < n * K; t++) { D[t] = sqrt(D[t]); checksum += D[t]; }
+      int64_t idxsum = 0;          /* checksum και της ΣΕΙΡΑΣ των ids: θέση r μετρά (r+1) φορές */
+      for (int64_t t = 0; t < n * K; t++) {
+        D[t] = sqrt(D[t]); checksum += D[t];
+        idxsum += I[t] * (t % K + 1);
+      }
       const char *dir = getenv("SCRATCH");
       char out[512];
       /* τεστ με δικό τους n: άλλο όνομα, για να μη μπερδευτεί με το πραγματικό */
@@ -183,8 +196,8 @@ int main(int argc, char **argv) {
       else
         snprintf(out, sizeof out, "%s/knn-%s.mat", dir ? dir : ".", data);
       if (write_knn(out, n, K, I, D)) fprintf(stderr, "could not write %s\n", out);
-      printf("%s: n = %lld, d = %lld, p = %d, checksum %.10e\n", data,
-             (long long)n, (long long)d, p, checksum);
+      printf("%s: n = %lld, d = %lld, p = %d, checksum %.10e, idx %lld\n", data,
+             (long long)n, (long long)d, p, checksum, (long long)idxsum);
       printf("point 0: neighbors %lld %lld %lld ..., distances %.6f %.6f %.6f ...\n",
              (long long)I[0], (long long)I[1], (long long)I[2], D[0], D[1], D[2]);
       printf("wrote %s\n", out);

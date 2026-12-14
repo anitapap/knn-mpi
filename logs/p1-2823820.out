@@ -1,0 +1,29 @@
+job 2823820: 64 tasks x 2 cpus on cn[35-38]
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# total 33.827 s, compute 33.822 s, waiting in MPI_Waitall 6.730 s (max over processes)
+2823820,0,personal,1,64,1,33.827,normal,6.730,33.822
+# total 0.550 s, compute 0.000 s, waiting in MPI_Waitall 0.548 s (max over processes)
+2823820,1,personal,1,64,1,0.550,comm,0.548,0.000
+# total 33.876 s, compute 33.875 s, waiting in MPI_Waitall 0.000 s (max over processes)
+2823820,2,personal,1,64,1,33.876,comp,0.000,33.875
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# total 32.972 s, compute 32.904 s, waiting in MPI_Waitall 5.992 s (max over processes)
+2823820,3,personal,1,64,0,32.972,normal,5.992,32.904
+# total 0.551 s, compute 0.000 s, waiting in MPI_Waitall 0.549 s (max over processes)
+2823820,4,personal,1,64,0,0.551,comm,0.549,0.000
+# total 32.653 s, compute 32.653 s, waiting in MPI_Waitall 0.000 s (max over processes)
+2823820,5,personal,1,64,0,32.653,comp,0.000,32.653
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2823820                      128   00:02:34               RUNNING 
+2823820.bat+        1         38   00:02:34               RUNNING 
+2823820.0          64        128   00:00:38    106216K  COMPLETED 
+2823820.1          64        128   00:00:03      3088K  COMPLETED 
+2823820.2          64        128   00:00:36    102288K  COMPLETED 
+2823820.3          64        128   00:00:36    105772K  COMPLETED 
+2823820.4          64        128   00:00:03      3088K  COMPLETED 
+2823820.5          64        128   00:00:35    101952K  COMPLETED 

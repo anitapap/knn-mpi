@@ -1,0 +1,115 @@
+srun: warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+ties: n = 20000, d = 8, p = 1, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 1 processes)
+#   total                         1.542     1.542     1.542
+#   compute                       1.541     1.541     1.541
+#   waiting in MPI_Waitall        0.002     0.002     0.002
+2827317,0,ties,1,1,0,1.542,normal,0.002,1.541,256,1.541,1.541,0.002,0.002
+ties: n = 20000, d = 8, p = 4, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 4 processes)
+#   total                         0.374     0.378     0.379
+#   compute                       0.373     0.377     0.379
+#   waiting in MPI_Waitall        0.000     0.000     0.001
+2827317,1,ties,1,4,0,0.379,normal,0.001,0.379,256,0.373,0.377,0.000,0.000
+ties: n = 20000, d = 8, p = 7, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 7 processes)
+#   total                         0.216     0.216     0.218
+#   compute                       0.214     0.215     0.217
+#   waiting in MPI_Waitall        0.000     0.000     0.001
+2827317,2,ties,1,7,0,0.218,normal,0.001,0.217,256,0.214,0.215,0.000,0.000
+srun: warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+ties: n = 20000, d = 8, p = 1, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties-part2.mat
+# part 2, tile 256, thread 0, 1 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 1 processes)
+#   total                     1.459     1.459     1.459
+#   ring (until barrier)      1.457     1.457     1.457
+#     compute                 1.457     1.457     1.457
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.002     0.002     0.002
+2827317,3,ties,2,1,0,1.459,normal,0.000,1.457,256,1.457,1.457,0.000,0.000,1.457,0.002
+srun: warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+ties: n = 20000, d = 8, p = 2, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties-part2.mat
+# part 2, tile 256, thread 0, 2 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 2 processes)
+#   total                     0.643     0.643     0.643
+#   ring (until barrier)      0.639     0.639     0.639
+#     compute                 0.623     0.631     0.639
+#     waiting (Waitall)       0.001     0.001     0.001
+#   Reduce_scatter            0.004     0.004     0.004
+2827317,4,ties,2,2,0,0.643,normal,0.001,0.639,256,0.623,0.631,0.001,0.001,0.639,0.004
+srun: warning: can't run 3 processes on 4 nodes, setting nnodes to 3
+ties: n = 20000, d = 8, p = 3, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties-part2.mat
+# part 2, tile 256, thread 0, 2 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 3 processes)
+#   total                     0.405     0.406     0.406
+#   ring (until barrier)      0.402     0.402     0.402
+#     compute                 0.396     0.399     0.401
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.004     0.004     0.004
+2827317,5,ties,2,3,0,0.406,normal,0.000,0.401,256,0.396,0.399,0.000,0.000,0.402,0.004
+ties: n = 20000, d = 8, p = 4, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties-part2.mat
+# part 2, tile 256, thread 0, 3 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 4 processes)
+#   total                     0.312     0.312     0.312
+#   ring (until barrier)      0.309     0.309     0.309
+#     compute                 0.294     0.298     0.308
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.003     0.003     0.003
+2827317,6,ties,2,4,0,0.312,normal,0.000,0.308,256,0.294,0.298,0.000,0.000,0.309,0.003
+ties: n = 20000, d = 8, p = 8, checksum 1.3891841421e+05, idx 4693255512
+point 0: neighbors 502 4539 9208 ..., distances 0.000000 0.000000 0.000000 ...
+wrote /scratch/a/apapal/knn-ties-part2.mat
+# part 2, tile 256, thread 0, 5 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 8 processes)
+#   total                     0.158     0.158     0.158
+#   ring (until barrier)      0.154     0.154     0.154
+#     compute                 0.148     0.150     0.153
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.004     0.004     0.004
+2827317,7,ties,2,8,0,0.158,normal,0.000,0.153,256,0.148,0.150,0.000,0.000,0.154,0.004
+srun: warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+personal: n = 20002, d = 64, p = 1, checksum 4.8627458002e+05, idx 10966245497
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20002.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 1 processes)
+#   total                         2.877     2.877     2.877
+#   compute                       2.877     2.877     2.877
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827317,8,personal,1,1,0,2.877,normal,0.000,2.877,256,2.877,2.877,0.000,0.000
+srun: warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+personal: n = 20002, d = 64, p = 2, checksum 4.8627458002e+05, idx 10966245497
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20002-part2.mat
+# part 2, tile 256, thread 0, 2 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 2 processes)
+#   total                     1.154     1.154     1.154
+#   ring (until barrier)      1.148     1.148     1.148
+#     compute                 1.118     1.132     1.146
+#     waiting (Waitall)       0.002     0.011     0.020
+#   Reduce_scatter            0.005     0.006     0.006
+2827317,9,personal,2,2,0,1.154,normal,0.020,1.146,256,1.118,1.132,0.002,0.011,1.148,0.006
+personal: n = 20002, d = 64, p = 4, checksum 4.8627458002e+05, idx 10966245497
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20002-part2.mat
+# part 2, tile 256, thread 0, 3 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 4 processes)
+#   total                     0.520     0.520     0.520
+#   ring (until barrier)      0.516     0.516     0.516
+#     compute                 0.497     0.506     0.514
+#     waiting (Waitall)       0.002     0.005     0.011
+#   Reduce_scatter            0.003     0.004     0.004
+2827317,10,personal,2,4,0,0.520,normal,0.011,0.514,256,0.497,0.506,0.002,0.005,0.516,0.004

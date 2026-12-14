@@ -1,0 +1,17 @@
+job 2823821: 128 tasks x 1 cpus on cn43
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# total 84.504 s, compute 84.368 s, waiting in MPI_Waitall 65.425 s (max over processes)
+2823821,0,personal,1,128,0,84.504,normal,65.425,84.368
+# total 2.476 s, compute 0.000 s, waiting in MPI_Waitall 2.465 s (max over processes)
+2823821,1,personal,1,128,0,2.476,comm,2.465,0.000
+# total 84.334 s, compute 84.333 s, waiting in MPI_Waitall 0.001 s (max over processes)
+2823821,2,personal,1,128,0,84.334,comp,0.001,84.333
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2823821                      128   00:03:22               RUNNING 
+2823821.bat+        1        128   00:03:22               RUNNING 
+2823821.0         128        128   00:01:34     98212K  COMPLETED 
+2823821.1         128        128   00:00:11      3480K  COMPLETED 
+2823821.2         128        128   00:01:33     97136K  COMPLETED 

@@ -8,7 +8,7 @@
 #SBATCH --output=%x-%j.out
 # Τεστ του δακτυλίου: το ίδιο πρόβλημα με 1 και με 4 διεργασίες.
 # Με p = 1 δεν υπάρχει επικοινωνία (μόνο το knn_block, ήδη ελεγμένο).
-# Τα checksums των normal πρέπει να είναι ίδια: με και χωρίς thread, tile 1024 και 256.
+# Τα checksums των normal πρέπει να είναι ίδια: με και χωρίς thread, tile 256 και 1024.
 # Τα comm και comp απλώς πρέπει να τρέχουν.
 #   make && sbatch test_knn.sh       μετά: cat test_knn-<job>.out
 source /mnt/apps/share/pds-data/sw/env.sh
@@ -17,6 +17,6 @@ srun -n 1 ./knn personal -n 20000
 srun -n 4 ./knn personal -n 20000
 srun -n 4 ./knn personal -n 20000 -m comm
 srun -n 4 ./knn personal -n 20000 -m comp
-srun -n 4 ./knn256 personal -n 20000      # tile 256: ίδιο checksum
+srun -n 4 ./knn1024 personal -n 20000     # tile 1024: ίδιο checksum
 export MPIR_CVAR_ASYNC_PROGRESS=1
 srun -n 4 ./knn personal -n 20000

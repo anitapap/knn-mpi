@@ -1,0 +1,88 @@
+srun: warning: can't run 1 processes on 3 nodes, setting nnodes to 1
+personal: n = 20000, d = 64, p = 1, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 1 processes)
+#   total                         2.830     2.830     2.830
+#   compute                       2.830     2.830     2.830
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827316,0,personal,1,1,0,2.830,normal,0.000,2.830,256,2.830,2.830,0.000,0.000
+srun: warning: can't run 1 processes on 3 nodes, setting nnodes to 1
+personal: n = 20000, d = 64, p = 1, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 0, 1 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 1 processes)
+#   total                     2.888     2.888     2.888
+#   ring (until barrier)      2.885     2.885     2.885
+#     compute                 2.883     2.883     2.883
+#     waiting (Waitall)       0.002     0.002     0.002
+#   Reduce_scatter            0.003     0.003     0.003
+2827316,1,personal,2,1,0,2.888,normal,0.002,2.883,256,2.883,2.883,0.002,0.002,2.885,0.003
+srun: warning: can't run 2 processes on 3 nodes, setting nnodes to 2
+personal: n = 20000, d = 64, p = 2, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 0, 2 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 2 processes)
+#   total                     1.159     1.159     1.160
+#   ring (until barrier)      1.155     1.155     1.155
+#     compute                 1.129     1.131     1.132
+#     waiting (Waitall)       0.002     0.013     0.023
+#   Reduce_scatter            0.004     0.004     0.004
+2827316,2,personal,2,2,0,1.160,normal,0.023,1.132,256,1.129,1.131,0.002,0.013,1.155,0.004
+personal: n = 20000, d = 64, p = 3, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 0, 2 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 3 processes)
+#   total                     0.710     0.710     0.710
+#   ring (until barrier)      0.706     0.706     0.706
+#     compute                 0.691     0.693     0.695
+#     waiting (Waitall)       0.002     0.005     0.011
+#   Reduce_scatter            0.004     0.004     0.004
+2827316,3,personal,2,3,0,0.710,normal,0.011,0.695,256,0.691,0.693,0.002,0.005,0.706,0.004
+personal: n = 20000, d = 64, p = 4, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 0, 3 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 4 processes)
+#   total                     0.516     0.516     0.516
+#   ring (until barrier)      0.513     0.513     0.513
+#     compute                 0.497     0.501     0.506
+#     waiting (Waitall)       0.002     0.005     0.007
+#   Reduce_scatter            0.003     0.004     0.004
+2827316,4,personal,2,4,0,0.516,normal,0.007,0.506,256,0.497,0.501,0.002,0.005,0.513,0.004
+personal: n = 20000, d = 64, p = 7, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 0, 4 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 7 processes)
+#   total                     0.287     0.287     0.287
+#   ring (until barrier)      0.284     0.284     0.284
+#     compute                 0.274     0.277     0.278
+#     waiting (Waitall)       0.004     0.005     0.006
+#   Reduce_scatter            0.003     0.003     0.003
+2827316,5,personal,2,7,0,0.287,normal,0.006,0.278,256,0.274,0.277,0.004,0.005,0.284,0.003
+personal: n = 20000, d = 64, p = 8, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 0, 5 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 8 processes)
+#   total                     0.252     0.252     0.252
+#   ring (until barrier)      0.249     0.249     0.249
+#     compute                 0.239     0.242     0.244
+#     waiting (Waitall)       0.002     0.004     0.005
+#   Reduce_scatter            0.003     0.003     0.003
+2827316,6,personal,2,8,0,0.252,normal,0.005,0.244,256,0.239,0.242,0.002,0.004,0.249,0.003
+personal: n = 20000, d = 64, p = 4, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000-part2.mat
+# part 2, tile 256, thread 1, 3 steps, table 3.2 MB per process
+#                             min       avg       max  (seconds, over 4 processes)
+#   total                     0.510     0.510     0.510
+#   ring (until barrier)      0.506     0.506     0.506
+#     compute                 0.498     0.502     0.505
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.004     0.004     0.004
+2827316,7,personal,2,4,1,0.510,normal,0.000,0.505,256,0.498,0.502,0.000,0.000,0.506,0.004

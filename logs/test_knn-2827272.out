@@ -1,0 +1,42 @@
+personal: n = 20000, d = 64, p = 1, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 1 processes)
+#   total                         2.922     2.922     2.922
+#   compute                       2.919     2.919     2.919
+#   waiting in MPI_Waitall        0.002     0.002     0.002
+2827272,0,personal,1,1,0,2.922,normal,0.002,2.919,256,2.919,2.919,0.002,0.002
+personal: n = 20000, d = 64, p = 4, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 4 processes)
+#   total                         0.714     0.715     0.715
+#   compute                       0.706     0.707     0.708
+#   waiting in MPI_Waitall        0.006     0.007     0.008
+2827272,1,personal,1,4,0,0.715,normal,0.008,0.708,256,0.706,0.707,0.006,0.007
+# mode comm, tile 256, thread 0       min       avg       max  (seconds, over 4 processes)
+#   total                         0.006     0.007     0.007
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        0.006     0.006     0.007
+2827272,2,personal,1,4,0,0.007,comm,0.007,0.000,256,0.000,0.000,0.006,0.006
+# mode comp, tile 256, thread 0       min       avg       max  (seconds, over 4 processes)
+#   total                         0.706     0.707     0.710
+#   compute                       0.706     0.707     0.710
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827272,3,personal,1,4,0,0.710,comp,0.000,0.710,256,0.706,0.707,0.000,0.000
+personal: n = 20000, d = 64, p = 4, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 1024, thread 0       min       avg       max  (seconds, over 4 processes)
+#   total                         0.757     0.766     0.771
+#   compute                       0.719     0.749     0.764
+#   waiting in MPI_Waitall        0.006     0.017     0.038
+2827272,4,personal,1,4,0,0.771,normal,0.038,0.764,1024,0.719,0.749,0.006,0.017
+personal: n = 20000, d = 64, p = 4, checksum 4.8623013037e+05
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 4 processes)
+#   total                         0.706     0.709     0.710
+#   compute                       0.706     0.708     0.709
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827272,5,personal,1,4,1,0.710,normal,0.000,0.709,256,0.706,0.708,0.000,0.000

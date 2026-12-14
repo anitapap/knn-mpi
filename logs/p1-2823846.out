@@ -1,0 +1,47 @@
+job 2823846: 64 tasks x 2 cpus on cn[35-38], ./knn mnist
+mnist: n = 70000, d = 784, p = 64, checksum 8.3814030658e+08
+point 0: neighbors 32248 8728 18932 ..., distances 1561.472382 1591.601395 1594.719098 ...
+wrote /scratch/a/apapal/knn-mnist.mat
+# mode normal, tile 1024, thread 1       min       avg       max  (seconds, over 64 processes)
+#   total                         4.014     4.217     4.394
+#   compute                       3.286     4.042     4.389
+#   waiting in MPI_Waitall        0.000     0.169     0.930
+2823846,0,mnist,1,64,1,4.394,normal,0.930,4.389,1024,3.286,4.042,0.000,0.169
+# mode comm, tile 1024, thread 1       min       avg       max  (seconds, over 64 processes)
+#   total                         0.655     0.828     0.897
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        0.651     0.824     0.894
+2823846,1,mnist,1,64,1,0.897,comm,0.894,0.000,1024,0.000,0.000,0.651,0.824
+# mode comp, tile 1024, thread 1       min       avg       max  (seconds, over 64 processes)
+#   total                         3.261     3.978     4.311
+#   compute                       3.260     3.977     4.311
+#   waiting in MPI_Waitall        0.000     0.000     0.001
+2823846,2,mnist,1,64,1,4.311,comp,0.001,4.311,1024,3.260,3.977,0.000,0.000
+mnist: n = 70000, d = 784, p = 64, checksum 8.3814030658e+08
+point 0: neighbors 32248 8728 18932 ..., distances 1561.472382 1591.601395 1594.719098 ...
+wrote /scratch/a/apapal/knn-mnist.mat
+# mode normal, tile 1024, thread 0       min       avg       max  (seconds, over 64 processes)
+#   total                         3.898     4.122     4.368
+#   compute                       3.253     3.822     4.236
+#   waiting in MPI_Waitall        0.072     0.296     0.823
+2823846,3,mnist,1,64,0,4.368,normal,0.823,4.236,1024,3.253,3.822,0.072,0.296
+# mode comm, tile 1024, thread 0       min       avg       max  (seconds, over 64 processes)
+#   total                         0.653     0.827     0.896
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        0.650     0.823     0.893
+2823846,4,mnist,1,64,0,0.896,comm,0.893,0.000,1024,0.000,0.000,0.650,0.823
+# mode comp, tile 1024, thread 0       min       avg       max  (seconds, over 64 processes)
+#   total                         3.231     3.793     4.164
+#   compute                       3.231     3.792     4.164
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2823846,5,mnist,1,64,0,4.164,comp,0.000,4.164,1024,3.231,3.792,0.000,0.000
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2823846                      128   00:00:36               RUNNING 
+2823846.bat+        1         38   00:00:36               RUNNING 
+2823846.0          64        128   00:00:07      3092K  COMPLETED 
+2823846.1          64        128   00:00:03      3088K  COMPLETED 
+2823846.2          64        128   00:00:07      3112K  COMPLETED 
+2823846.3          64        128   00:00:06      3112K  COMPLETED 
+2823846.4          64        128   00:00:04      3092K  COMPLETED 
+2823846.5          64        128   00:00:06      3076K  COMPLETED 

@@ -1,4 +1,11 @@
-starter/readdata
+src/knn
+src/knn2
+src/knn128
+src/knn256
+src/knn512
+src/knn1024
+src/test_block
+src/tmp.csv
+src/*.out
+src/done/
 *.o
-*.out
-*.mat

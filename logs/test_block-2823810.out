@@ -1,0 +1,10 @@
+n = 3000, d = 20, k = 10
+point 0: neighbors 719 1609 2745 ..., distances 0.8904 0.9553 0.9737 ...
+largest relative difference in squared distance: 4.75e-15
+different indices: 0 of 30000
+OK
+n = 2500, d = 784, k = 10
+point 0: neighbors 2390 587 1558 ..., distances 10.5825 10.6101 10.6188 ...
+largest relative difference in squared distance: 1.16e-14
+different indices: 0 of 25000
+OK
