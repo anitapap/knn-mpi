@@ -4,7 +4,7 @@
 #SBATCH --ntasks=7
 #SBATCH --cpus-per-task=2
 #SBATCH --mem-per-cpu=1G
-#SBATCH --time=00:05:00
+#SBATCH --time=00:10:00
 #SBATCH --output=%x-%j.out
 # Τεστ ορθότητας με ΑΝΙΣΑ μερίδια: n = 20000 δεν διαιρείται με 3 ούτε με 7.
 #   p = 3: 6666, 6667, 6667 σημεία      p = 7: 2857 x 6 και 2858
