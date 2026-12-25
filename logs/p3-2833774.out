@@ -1,0 +1,19 @@
+job 2833774: 16 tasks x 2 cpus on cn39, thread 1, personal x 1
+# memory before output MB: min    95.8  avg    97.5  max   100.0  | others max    98.1  rank 0   100.0
+personal: n = 524288, d = 64, p = 16, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 9 steps, pages per process 21.0 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 16 processes)
+#   total                    55.110    55.110    55.111
+#   ring (until barrier)     55.099    55.099    55.099
+#     compute                54.903    54.995    55.091
+#     waiting (Waitall)       0.008     0.057     0.168
+#   return + merge            0.010     0.011     0.012
+2833774,0,personal,3,16,1,55.111,normal,0.168,55.091,256,54.903,54.995,0.008,0.057,55.099,0.012
+# memory at end        MB: min    96.7  avg   114.4  max   343.3  | others max   100.6  rank 0   343.3
+JobID          NTasks    Elapsed     MaxRSS     AveRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2833774                 00:01:01                          RUNNING 
+2833774.bat+        1   00:01:01                          RUNNING 
+2833774.0          16   00:00:59     94100K   94862080  COMPLETED 

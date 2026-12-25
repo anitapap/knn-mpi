@@ -1,0 +1,41 @@
+job 2827408: 64 tasks x 2 cpus on cn39, thread 1, personal mnist sift1m
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part2.mat
+# part 2, tile 256, thread 1, 33 steps, table 83.9 MB per process
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    15.204    15.204    15.205
+#   ring (until barrier)     14.775    14.775    14.775
+#     compute                14.414    14.559    14.762
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.429     0.429     0.430
+2827408,0,personal,2,64,1,15.205,normal,0.000,14.762,256,14.414,14.559,0.000,0.000,14.775,0.430
+mnist: n = 70000, d = 784, p = 64, checksum 8.3814030658e+08, idx 134697054921
+point 0: neighbors 32248 8728 18932 ..., distances 1561.472382 1591.601395 1594.719098 ...
+wrote /scratch/a/apapal/knn-mnist-part2.mat
+# part 2, tile 256, thread 1, 33 steps, table 11.2 MB per process
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                     2.353     2.354     2.354
+#   ring (until barrier)      2.273     2.273     2.273
+#     compute                 2.207     2.233     2.261
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.080     0.081     0.081
+2827408,1,mnist,2,64,1,2.354,normal,0.000,2.261,256,2.207,2.233,0.000,0.000,2.273,0.081
+sift1m: n = 1000000, d = 128, p = 64, checksum 2.0151253785e+09, idx 27494116330540
+point 0: neighbors 2 6 83606 ..., distances 136.835668 155.948710 203.730214 ...
+wrote /scratch/a/apapal/knn-sift1m-part2.mat
+# part 2, tile 256, thread 1, 33 steps, table 160.0 MB per process
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    85.352    85.354    85.355
+#   ring (until barrier)     84.571    84.571    84.571
+#     compute                82.672    83.594    84.559
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.781     0.783     0.784
+2827408,2,sift1m,2,64,1,85.355,normal,0.000,84.559,256,82.672,83.594,0.000,0.000,84.571,0.784
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827408                      128   00:02:07               RUNNING 
+2827408.bat+        1        128   00:02:07               RUNNING 
+2827408.0          64        128   00:00:23         3M  COMPLETED 
+2827408.1          64        128   00:00:07      3076K  COMPLETED 
+2827408.2          64        128   00:01:31    601264K  COMPLETED 

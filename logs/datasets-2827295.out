@@ -1,0 +1,23 @@
+job 2827295: 64 tasks x 2 cpus on cn[32-33,46], thread 1, mnist sift1m
+mnist: n = 70000, d = 784, p = 64, checksum 8.3814030658e+08, idx 134697054921
+point 0: neighbors 32248 8728 18932 ..., distances 1561.472382 1591.601395 1594.719098 ...
+wrote /scratch/a/apapal/knn-mnist.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 64 processes)
+#   total                         3.670     4.102     4.218
+#   compute                       3.500     3.919     4.208
+#   waiting in MPI_Waitall        0.000     0.174     0.491
+2827295,0,mnist,1,64,1,4.218,normal,0.491,4.208,256,3.500,3.919,0.000,0.174
+sift1m: n = 1000000, d = 128, p = 64, checksum 2.0151253785e+09, idx 27494116330540
+point 0: neighbors 2 6 83606 ..., distances 136.835668 155.948710 203.730214 ...
+wrote /scratch/a/apapal/knn-sift1m.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 64 processes)
+#   total                       137.551   153.304   157.396
+#   compute                     134.809   146.417   157.385
+#   waiting in MPI_Waitall        0.000     6.879    17.674
+2827295,1,sift1m,1,64,1,157.396,normal,17.674,157.385,256,134.809,146.417,0.000,6.879
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827295                      128   00:02:54               RUNNING 
+2827295.bat+        1          2   00:02:54               RUNNING 
+2827295.0          64        128   00:00:08      3076K  COMPLETED 
+2827295.1          64        128   00:02:42    144340K  COMPLETED 

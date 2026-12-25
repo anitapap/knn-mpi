@@ -1,0 +1,92 @@
+srun: warning: can't run 1 processes on 2 nodes, setting nnodes to 1
+srun: error: cn5: task 0: Exited with exit code 2
+srun: Terminating StepId=2833737.0
+[2026-12-25T21:06:05.227] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn5: task 0: Exited with exit code 2
+srun: Terminating StepId=2833737.1
+[2026-12-25T21:06:05.289] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: task 1: Exited with exit code 2
+[2026-12-25T21:06:05.420] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: task 2: Exited with exit code 2
+srun: Terminating StepId=2833737.2
+[2026-12-25T21:06:05.464] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.489] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.490] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn5: tasks 0-1: Exited with exit code 2
+[2026-12-25T21:06:05.634] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.635] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.652] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.652] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn5: tasks 0-1: Exited with exit code 2
+srun: Terminating StepId=2833737.3
+srun: error: cn6: tasks 2-3: Exited with exit code 2
+[2026-12-25T21:06:05.847] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.851] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.847] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.851] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.847] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.851] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:05.847] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn5: tasks 0-3: Exited with exit code 2
+srun: Terminating StepId=2833737.4
+srun: error: cn6: tasks 4-6: Exited with exit code 2
+[2026-12-25T21:06:06.014] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.026] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.014] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.026] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.014] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.026] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.014] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.028] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: tasks 4-7: Exited with exit code 2
+srun: Terminating StepId=2833737.5
+[2026-12-25T21:06:06.123] error: *** STEP 2833737.5 ON cn5 CANCELLED AT 2026-12-25T21:06:06 DUE TO TASK FAILURE ***
+srun: error: cn5: tasks 0-3: Exited with exit code 2
+srun: warning: can't run 1 processes on 2 nodes, setting nnodes to 1
+srun: error: cn5: task 0: Exited with exit code 2
+srun: Terminating StepId=2833737.6
+[2026-12-25T21:06:06.184] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: task 1: Exited with exit code 2
+srun: Terminating StepId=2833737.7
+srun: error: cn5: task 0: Exited with exit code 2
+[2026-12-25T21:06:06.248] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.249] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.307] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.312] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.308] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.313] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: tasks 2-3: Exited with exit code 2
+srun: Terminating StepId=2833737.8
+srun: error: cn5: tasks 0-1: Exited with exit code 2
+[2026-12-25T21:06:06.461] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.461] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.461] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.461] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.473] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.474] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.474] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.474] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: tasks 4-7: Exited with exit code 2
+srun: Terminating StepId=2833737.9
+[2026-12-25T21:06:06.570] error: *** STEP 2833737.9 ON cn5 CANCELLED AT 2026-12-25T21:06:06 DUE TO TASK FAILURE ***
+srun: error: cn5: tasks 0-3: Exited with exit code 2
+srun: error: cn5: task 0: Exited with exit code 2
+srun: Terminating StepId=2833737.10
+srun: error: cn6: task 1: Exited with exit code 2
+[2026-12-25T21:06:06.634] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.635] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.696] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.702] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.696] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.702] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn6: tasks 2-3: Exited with exit code 2
+srun: Terminating StepId=2833737.11
+[2026-12-25T21:06:06.803] error: *** STEP 2833737.11 ON cn5 CANCELLED AT 2026-12-25T21:06:06 DUE TO TASK FAILURE ***
+srun: error: cn5: tasks 0-1: Exited with exit code 2
+[2026-12-25T21:06:06.861] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.871] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.861] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+[2026-12-25T21:06:06.871] error: execve(): /home/a/apapal/knn-mpi/src/./knn3: No such file or directory
+srun: error: cn5: tasks 0-1: Exited with exit code 2
+srun: Terminating StepId=2833737.12
+srun: error: cn6: tasks 2-3: Exited with exit code 2

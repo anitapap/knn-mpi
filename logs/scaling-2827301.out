@@ -1,0 +1,20 @@
+job 2827301: 16 tasks x 2 cpus on cn38, modes: normal comm
+personal: n = 524288, d = 64, p = 16, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 16 processes)
+#   total                        99.011   100.230   101.979
+#   compute                      99.004   100.225   101.973
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827301,0,personal,1,16,1,101.979,normal,0.000,101.973,256,99.004,100.225,0.000,0.000
+# mode comm, tile 256, thread 1       min       avg       max  (seconds, over 16 processes)
+#   total                         0.296     0.297     0.297
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        0.291     0.293     0.294
+2827301,1,personal,1,16,1,0.297,comm,0.294,0.000,256,0.000,0.000,0.291,0.293
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827301                       32   00:01:49               RUNNING 
+2827301.bat+        1         32   00:01:49               RUNNING 
+2827301.0          16         32   00:01:45    195332K  COMPLETED 
+2827301.1          16         32   00:00:02      3104K  COMPLETED 

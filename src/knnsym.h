@@ -36,6 +36,17 @@ void knn_block_sym(const double *X, const double *nx, int64_t m, int64_t x_first
                    const double *Y, const double *ny, int64_t c, int64_t y_first,
                    int64_t d, knn_entry *E, int both, double *G);
 
+/* Ο ίδιος υπολογισμός με λίστες σε ΤΟΠΙΚΟΥΣ δείκτες (Part 3): rowL[i] η
+ * σελίδα του σημείου i του X, colL[j] του σημείου j του Y, ή colL = NULL
+ * για μόνο γραμμές. Η knn_block_sym είναι αυτή, με rowL = E + x_first. */
+void knn_block_lists(const double *X, const double *nx, int64_t m, int64_t x_first,
+                     const double *Y, const double *ny, int64_t c, int64_t y_first,
+                     int64_t d, knn_entry *rowL, knn_entry *colL, double *G);
+
+/* io[e] = οι KNN_K καλύτεροι από in[e] και io[e], για e = 0 .. count-1
+ * (η ίδια συγχώνευση που κάνει ο τελεστής του MPI) */
+void entries_merge(const knn_entry *in, knn_entry *io, int64_t count);
+
 /* ο τύπος MPI μιας σελίδας: KNN_K MPI_DOUBLE και μετά KNN_K MPI_INT64_T */
 MPI_Datatype entry_type(void);
 

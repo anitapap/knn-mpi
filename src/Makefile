@@ -8,7 +8,7 @@ CFLAGS = -O3 -Wall
 LIBS = -lmatio -lhdf5 -lopenblas -lm
 
 # ο πρώτος στόχος είναι αυτός που χτίζει το σκέτο `make`
-all: knn knn2 knn128 knn512 knn1024 test_block
+all: knn knn2 knn3 knn128 knn512 knn1024 test_block
 
 # στόχος: εξαρτήσεις. Αν αλλάξει κάποια, ξαναχτίζεται.
 # $@ = το όνομα του στόχου. Οι γραμμές εντολών ξεκινούν με TAB.
@@ -31,9 +31,13 @@ knn1024: $(SRC)
 knn2: knn2.c knnsym.c knnsym.h knnblock.c knnblock.h knnio.c knnio.h
 	$(CC) $(CFLAGS) -o $@ knn2.c knnsym.c knnblock.c knnio.c $(LIBS)
 
+# Part 3: οι λίστες ταξιδεύουν με τα δεδομένα, μνήμη O(n/p)
+knn3: knn3.c knnsym.c knnsym.h knnblock.c knnblock.h knnio.c knnio.h
+	$(CC) $(CFLAGS) -o $@ knn3.c knnsym.c knnblock.c knnio.c $(LIBS)
+
 test_block: test_block.c knnblock.c knnblock.h
 	$(CC) $(CFLAGS) -o $@ test_block.c knnblock.c $(LIBS)
 
 clean:
-	rm -f knn knn2 knn128 knn256 knn512 knn1024 test_block
+	rm -f knn knn2 knn3 knn128 knn256 knn512 knn1024 test_block
 .PHONY: all clean

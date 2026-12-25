@@ -1,0 +1,17 @@
+job 2827410: 16 tasks x 2 cpus on cn46, thread 1, personal
+personal: n = 524288, d = 64, p = 16, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part2.mat
+# part 2, tile 256, thread 1, 9 steps, table 83.9 MB per process
+#                             min       avg       max  (seconds, over 16 processes)
+#   total                    55.077    55.077    55.077
+#   ring (until barrier)     54.963    54.963    54.963
+#     compute                54.394    54.716    54.959
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.114     0.114     0.114
+2827410,0,personal,2,16,1,55.077,normal,0.000,54.959,256,54.394,54.716,0.000,0.000,54.963,0.114
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827410                       32   00:00:59               RUNNING 
+2827410.bat+        1         32   00:00:59               RUNNING 
+2827410.0          16         32   00:00:57    271964K  COMPLETED 

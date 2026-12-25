@@ -1,0 +1,56 @@
+srun: warning: can't run 1 processes on 5 nodes, setting nnodes to 1
+personal: n = 20000, d = 64, p = 1, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 1 processes)
+#   total                         2.904     2.904     2.904
+#   compute                       2.904     2.904     2.904
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827406,0,personal,1,1,0,2.904,normal,0.000,2.904,256,2.904,2.904,0.000,0.000
+srun: warning: can't run 3 processes on 5 nodes, setting nnodes to 3
+personal: n = 20000, d = 64, p = 3, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 3 processes)
+#   total                         1.151     1.165     1.174
+#   compute                       0.968     1.041     1.147
+#   waiting in MPI_Waitall        0.003     0.123     0.200
+2827406,1,personal,1,3,0,1.174,normal,0.200,1.147,256,0.968,1.041,0.003,0.123
+personal: n = 20000, d = 64, p = 7, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 7 processes)
+#   total                         0.422     0.430     0.433
+#   compute                       0.415     0.421     0.429
+#   waiting in MPI_Waitall        0.003     0.008     0.014
+2827406,2,personal,1,7,0,0.433,normal,0.014,0.429,256,0.415,0.421,0.003,0.008
+srun: warning: can't run 3 processes on 5 nodes, setting nnodes to 3
+personal: n = 20000, d = 64, p = 3, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 1024, thread 0       min       avg       max  (seconds, over 3 processes)
+#   total                         1.132     1.149     1.173
+#   compute                       1.086     1.122     1.170
+#   waiting in MPI_Waitall        0.002     0.027     0.057
+2827406,3,personal,1,3,0,1.173,normal,0.057,1.170,1024,1.086,1.122,0.002,0.027
+srun: warning: can't run 3 processes on 5 nodes, setting nnodes to 3
+# mode comm, tile 256, thread 0       min       avg       max  (seconds, over 3 processes)
+#   total                         0.004     0.004     0.004
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        0.003     0.003     0.003
+2827406,4,personal,1,3,0,0.004,comm,0.003,0.000,256,0.000,0.000,0.003,0.003
+srun: warning: can't run 3 processes on 5 nodes, setting nnodes to 3
+# mode comp, tile 256, thread 0       min       avg       max  (seconds, over 3 processes)
+#   total                         0.968     0.993     1.041
+#   compute                       0.968     0.993     1.041
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827406,5,personal,1,3,0,1.041,comp,0.000,1.041,256,0.968,0.993,0.000,0.000
+srun: warning: can't run 3 processes on 5 nodes, setting nnodes to 3
+personal: n = 20000, d = 64, p = 3, checksum 4.8623013037e+05, idx 10963329386
+point 0: neighbors 8802 8529 3787 ..., distances 2.218835 2.332966 2.336371 ...
+wrote /scratch/a/apapal/knn-personal-20000.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 3 processes)
+#   total                         0.970     0.975     0.982
+#   compute                       0.969     0.974     0.982
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827406,6,personal,1,3,1,0.982,normal,0.000,0.982,256,0.969,0.974,0.000,0.000

@@ -1,0 +1,14 @@
+job 2827296: 128 tasks x 1 cpus on cn34, thread 0, sift1m
+sift1m: n = 1000000, d = 128, p = 128, checksum 2.0151253785e+09, idx 27494116330540
+point 0: neighbors 2 6 83606 ..., distances 136.835668 155.948710 203.730214 ...
+wrote /scratch/a/apapal/knn-sift1m.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        88.508    88.612    88.738
+#   compute                      86.849    87.605    88.227
+#   waiting in MPI_Waitall        0.390     0.981     1.824
+2827296,0,sift1m,1,128,0,88.738,normal,1.824,88.227,256,86.849,87.605,0.390,0.981
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827296                      128   00:01:45               RUNNING 
+2827296.bat+        1        128   00:01:45               RUNNING 
+2827296.0         128        128   00:01:41    113352K  COMPLETED 

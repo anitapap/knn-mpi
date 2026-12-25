@@ -1,0 +1,17 @@
+job 2827409: 8 tasks x 2 cpus on cn38, thread 1, personal
+personal: n = 524288, d = 64, p = 8, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part2.mat
+# part 2, tile 256, thread 1, 5 steps, table 83.9 MB per process
+#                             min       avg       max  (seconds, over 8 processes)
+#   total                   121.107   121.107   121.107
+#   ring (until barrier)    121.011   121.011   121.011
+#     compute               120.462   120.823   120.994
+#     waiting (Waitall)       0.000     0.002     0.012
+#   Reduce_scatter            0.096     0.096     0.096
+2827409,0,personal,2,8,1,121.107,normal,0.012,120.994,256,120.462,120.823,0.000,0.002,121.011,0.096
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827409                       16   00:02:05               RUNNING 
+2827409.bat+        1         16   00:02:05               RUNNING 
+2827409.0           8         16   00:02:03    319796K  COMPLETED 

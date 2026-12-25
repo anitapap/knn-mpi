@@ -1,0 +1,55 @@
+job 2833746: 32 tasks x 2 cpus on cn39
+# memory before output MB: min    54.1  avg    55.4  max    58.0  | others max    56.3  rank 0    58.0
+personal: n = 524288, d = 64, p = 32, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 32 processes)
+#   total                        53.366    54.013    54.234
+#   compute                      53.365    54.012    54.232
+#   waiting in MPI_Waitall        0.000     0.000     0.001
+2833746,0,personal,1,32,1,54.234,normal,0.001,54.232,256,53.365,54.012,0.000,0.000
+# memory at end        MB: min    55.1  avg    61.7  max   221.6  | others max    58.2  rank 0   221.6
+# memory before output MB: min   135.6  avg   137.3  max   143.8  | others max   143.8  rank 0   139.4
+personal: n = 524288, d = 64, p = 32, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part2.mat
+# part 2, tile 256, thread 1, 17 steps, table 83.9 MB per process
+#                             min       avg       max  (seconds, over 32 processes)
+#   total                    29.425    29.428    29.431
+#   ring (until barrier)     29.308    29.308    29.308
+#     compute                28.504    29.061    29.307
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.117     0.120     0.123
+2833746,1,personal,2,32,1,29.431,normal,0.000,29.307,256,28.504,29.061,0.000,0.000,29.308,0.123
+# memory at end        MB: min   135.6  avg   142.4  max   302.2  | others max   143.8  rank 0   302.2
+# memory before output MB: min   135.8  avg   137.3  max   141.0  | others max   141.0  rank 0   138.2
+personal: n = 524288, d = 64, p = 32, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part2.mat
+# part 2, tile 256, thread 1, 17 steps, table 83.9 MB per process
+#                             min       avg       max  (seconds, over 32 processes)
+#   total                    28.799    28.802    28.805
+#   ring (until barrier)     28.680    28.680    28.680
+#     compute                28.420    28.572    28.679
+#     waiting (Waitall)       0.000     0.000     0.000
+#   Reduce_scatter            0.119     0.122     0.124
+2833746,2,personal,2,32,1,28.805,normal,0.000,28.679,256,28.420,28.572,0.000,0.000,28.680,0.124
+# memory at end        MB: min   135.8  avg   142.4  max   301.0  | others max   141.0  rank 0   301.0
+# memory before output MB: min    54.3  avg    55.5  max    57.6  | others max    56.4  rank 0    57.6
+personal: n = 524288, d = 64, p = 32, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 256, thread 1       min       avg       max  (seconds, over 32 processes)
+#   total                        53.395    54.091    54.415
+#   compute                      53.394    54.089    54.413
+#   waiting in MPI_Waitall        0.000     0.000     0.001
+2833746,3,personal,1,32,1,54.415,normal,0.001,54.413,256,53.394,54.089,0.000,0.000
+# memory at end        MB: min    55.2  avg    61.7  max   220.8  | others max    57.6  rank 0   220.8
+JobID          NTasks    Elapsed     MaxRSS     AveRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2833746                 00:03:01                          RUNNING 
+2833746.bat+        1   00:03:01                          RUNNING 
+2833746.0          32   00:00:58     59384K   58031872  COMPLETED 
+2833746.1          32   00:00:32    137612K  139254656  COMPLETED 
+2833746.2          32   00:00:31    138044K  139320704  COMPLETED 
+2833746.3          32   00:00:57     58972K   58217856  COMPLETED 

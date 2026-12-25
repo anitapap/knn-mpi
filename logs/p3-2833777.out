@@ -1,0 +1,19 @@
+job 2833777: 64 tasks x 2 cpus on cn36, thread 1, gist1m x 1
+# memory before output MB: min   389.7  avg   392.3  max   397.0  | others max   394.2  rank 0   397.0
+gist1m: n = 1000000, d = 960, p = 64, checksum 1.0953670944e+07, idx 27397713970798
+point 0: neighbors 856580 870365 738650 ..., distances 0.594111 1.220955 1.232140 ...
+wrote /scratch/a/apapal/knn-gist1m-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 10.0 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                   496.642   496.644   496.645
+#   ring (until barrier)    496.635   496.635   496.635
+#     compute               484.012   489.753   496.612
+#     waiting (Waitall)       0.021     5.319    11.368
+#   return + merge            0.007     0.008     0.010
+2833777,0,gist1m,3,64,1,496.645,normal,11.368,496.612,256,484.012,489.753,0.021,5.319,496.635,0.010
+# memory at end        MB: min   389.7  avg   400.3  max   854.9  | others max   394.8  rank 0   854.9
+JobID          NTasks    Elapsed     MaxRSS     AveRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2833777                 00:08:27                          RUNNING 
+2833777.bat+        1   00:08:27                          RUNNING 
+2833777.0          64   00:08:25    401360K  407003072  COMPLETED 

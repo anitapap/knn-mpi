@@ -1,0 +1,27 @@
+job 2827275: 128 tasks x 1 cpus on cn[32-33,46], ./knn mnist
+thread order: 0
+mnist: n = 70000, d = 784, p = 128, checksum 8.3814030658e+08, idx 134697054921
+point 0: neighbors 32248 8728 18932 ..., distances 1561.472382 1591.601395 1594.719098 ...
+wrote /scratch/a/apapal/knn-mnist.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                         3.000     3.162     3.224
+#   compute                       1.827     2.338     2.709
+#   waiting in MPI_Waitall        0.487     0.805     1.352
+2827275,0,mnist,1,128,0,3.224,normal,1.352,2.709,256,1.827,2.338,0.487,0.805
+# mode comm, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                         2.844     3.125     3.179
+#   compute                       0.000     0.000     0.000
+#   waiting in MPI_Waitall        2.840     3.116     3.176
+2827275,1,mnist,1,128,0,3.179,comm,3.176,0.000,256,0.000,0.000,2.840,3.116
+# mode comp, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                         1.818     2.337     2.600
+#   compute                       1.818     2.337     2.600
+#   waiting in MPI_Waitall        0.000     0.000     0.000
+2827275,2,mnist,1,128,0,2.600,comp,0.000,2.600,256,1.818,2.337,0.000,0.000
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827275                      128   00:00:31               RUNNING 
+2827275.bat+        1          2   00:00:31               RUNNING 
+2827275.0         128        128   00:00:10      3264K  COMPLETED 
+2827275.1         128        128   00:00:10      3264K  COMPLETED 
+2827275.2         128        128   00:00:09      3264K  COMPLETED 

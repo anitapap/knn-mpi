@@ -1,0 +1,77 @@
+job 2827273: 128 tasks x 1 cpus on cn[32-33,46], personal
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 128, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        14.060    14.572    14.722
+#   compute                      11.459    13.276    14.635
+#   waiting in MPI_Waitall        0.045     1.273     3.014
+2827273,0,personal,1,128,0,14.722,normal,3.014,14.635,128,11.459,13.276,0.045,1.273
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        14.364    14.977    15.166
+#   compute                      11.270    13.442    15.107
+#   waiting in MPI_Waitall        0.037     1.523     3.433
+2827273,1,personal,1,128,0,15.166,normal,3.433,15.107,256,11.270,13.442,0.037,1.523
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 512, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        16.811    17.365    17.572
+#   compute                      13.629    15.791    17.482
+#   waiting in MPI_Waitall        0.044     1.561     3.538
+2827273,2,personal,1,128,0,17.572,normal,3.538,17.482,512,13.629,15.791,0.044,1.561
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 1024, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        33.009    35.048    35.988
+#   compute                      15.952    23.877    35.872
+#   waiting in MPI_Waitall        0.052    11.152    19.138
+2827273,3,personal,1,128,0,35.988,normal,19.138,35.872,1024,15.952,23.877,0.052,11.152
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 1024, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        33.358    35.307    36.355
+#   compute                      15.770    23.969    36.137
+#   waiting in MPI_Waitall        0.055    11.329    20.039
+2827273,4,personal,1,128,0,36.355,normal,20.039,36.137,1024,15.770,23.969,0.055,11.329
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 512, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        16.872    17.401    17.671
+#   compute                      13.591    15.814    17.579
+#   waiting in MPI_Waitall        0.040     1.576     3.699
+2827273,5,personal,1,128,0,17.671,normal,3.699,17.579,512,13.591,15.814,0.040,1.576
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 256, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        14.469    15.058    15.220
+#   compute                      11.322    13.470    15.137
+#   waiting in MPI_Waitall        0.042     1.567     3.536
+2827273,6,personal,1,128,0,15.220,normal,3.536,15.137,256,11.322,13.470,0.042,1.567
+personal: n = 524288, d = 64, p = 128, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal.mat
+# mode normal, tile 128, thread 0       min       avg       max  (seconds, over 128 processes)
+#   total                        14.002    14.547    14.739
+#   compute                      11.424    13.266    14.683
+#   waiting in MPI_Waitall        0.039     1.269     2.968
+2827273,7,personal,1,128,0,14.739,normal,2.968,14.683,128,11.424,13.266,0.039,1.269
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2827273                      128   00:03:46               RUNNING 
+2827273.bat+        1          2   00:03:46               RUNNING 
+2827273.0         128        128   00:00:22      3264K  COMPLETED 
+2827273.1         128        128   00:00:22      3264K  COMPLETED 
+2827273.2         128        128   00:00:25      3264K  COMPLETED 
+2827273.3         128        128   00:00:43    106368K  COMPLETED 
+2827273.4         128        128   00:00:43    106368K  COMPLETED 
+2827273.5         128        128   00:00:25      3264K  COMPLETED 
+2827273.6         128        128   00:00:22      3264K  COMPLETED 
+2827273.7         128        128   00:00:22      3264K  COMPLETED 

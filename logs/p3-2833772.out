@@ -1,0 +1,47 @@
+job 2833772: 64 tasks x 2 cpus on cn36, thread 1, personal mnist sift1m x 1
+# memory before output MB: min    47.4  avg    49.1  max    51.9  | others max    51.1  rank 0    51.9
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 5.2 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    14.010    14.011    14.011
+#   ring (until barrier)     14.005    14.005    14.006
+#     compute                13.633    13.774    13.919
+#     waiting (Waitall)       0.009     0.158     0.366
+#   return + merge            0.005     0.005     0.006
+2833772,0,personal,3,64,1,14.011,normal,0.366,13.919,256,13.633,13.774,0.009,0.158,14.006,0.006
+# memory at end        MB: min    48.3  avg    53.4  max   295.2  | others max    51.1  rank 0   295.2
+# memory before output MB: min    54.1  avg    56.2  max    58.3  | others max    57.0  rank 0    58.3
+mnist: n = 70000, d = 784, p = 64, checksum 8.3814030658e+08, idx 134697054921
+point 0: neighbors 32248 8728 18932 ..., distances 1561.472382 1591.601395 1594.719098 ...
+wrote /scratch/a/apapal/knn-mnist-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 0.7 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                     2.289     2.289     2.289
+#   ring (until barrier)      2.288     2.288     2.288
+#     compute                 2.160     2.213     2.275
+#     waiting (Waitall)       0.000     0.053     0.106
+#   return + merge            0.000     0.001     0.001
+2833772,1,mnist,3,64,1,2.289,normal,0.106,2.275,256,2.160,2.213,0.000,0.053,2.288,0.001
+# memory at end        MB: min    55.5  avg    56.9  max    90.9  | others max    57.0  rank 0    90.9
+# memory before output MB: min    91.1  avg    93.3  max    95.9  | others max    94.9  rank 0    95.9
+sift1m: n = 1000000, d = 128, p = 64, checksum 2.0151253785e+09, idx 27494116330540
+point 0: neighbors 2 6 83606 ..., distances 136.835668 155.948710 203.730214 ...
+wrote /scratch/a/apapal/knn-sift1m-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 10.0 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    82.055    82.062    82.063
+#   ring (until barrier)     82.047    82.054    82.054
+#     compute                79.949    80.909    82.031
+#     waiting (Waitall)       0.017     0.853     1.975
+#   return + merge            0.007     0.008     0.010
+2833772,2,sift1m,3,64,1,82.063,normal,1.975,82.031,256,79.949,80.909,0.017,0.853,82.054,0.010
+# memory at end        MB: min    92.7  avg   101.3  max   553.7  | others max    96.5  rank 0   553.7
+JobID          NTasks    Elapsed     MaxRSS     AveRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2833772                 00:01:55                          RUNNING 
+2833772.bat+        1   00:01:55                          RUNNING 
+2833772.0          64   00:00:19      3076K    3147584  COMPLETED 
+2833772.1          64   00:00:06         3M         3M  COMPLETED 
+2833772.2          64   00:01:27     94108K   93447936  COMPLETED 

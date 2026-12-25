@@ -31,9 +31,15 @@ static inline void insert(double *bd, int64_t *bi, double dist, int64_t j) {
   bi[t] = j;
 }
 
-void knn_block_sym(const double *X, const double *nx, int64_t m, int64_t x_first,
-                   const double *Y, const double *ny, int64_t c, int64_t y_first,
-                   int64_t d, knn_entry *E, int both, double *G) {
+/* Ο υπολογισμός για Part 2 ΚΑΙ Part 3: όλες οι αποστάσεις X (m σημεία, ids
+ * x_first..) με Y (c σημεία, ids y_first..). Οι λίστες δίνονται με ΤΟΠΙΚΟ
+ * δείκτη: rowL[i] είναι η σελίδα του σημείου i του X, colL[j] του σημείου j
+ * του Y. colL = NULL: μόνο γραμμές (το block με τον εαυτό του).
+ * Τα global ids χρειάζονται μόνο για το ποιος είναι ο γείτονας, και για να
+ * μη γίνει ένα σημείο γείτονας του εαυτού του. */
+void knn_block_lists(const double *X, const double *nx, int64_t m, int64_t x_first,
+                     const double *Y, const double *ny, int64_t c, int64_t y_first,
+                     int64_t d, knn_entry *rowL, knn_entry *colL, double *G) {
   for (int64_t i0 = 0; i0 < m; i0 += TILE) {
     int64_t mi = (m - i0 < TILE) ? m - i0 : TILE;
     for (int64_t j0 = 0; j0 < c; j0 += TILE) {
@@ -47,24 +53,23 @@ void knn_block_sym(const double *X, const double *nx, int64_t m, int64_t x_first
                    0.0, G, (int)cj);
 
       for (int64_t ii = 0; ii < mi; ii++) {
-        int64_t i = i0 + ii;
-        int64_t gi = x_first + i;               /* global id του σημείου του X */
-        knn_entry *ei = &E[gi];                 /* η σελίδα του */
+        int64_t i = i0 + ii;                    /* τοπικός δείκτης στο X */
+        int64_t gi = x_first + i;               /* global id */
+        knn_entry *ei = &rowL[i];               /* η σελίδα του */
         const double *g = G + ii * cj;
         for (int64_t jj = 0; jj < cj; jj++) {
-          int64_t gj = y_first + j0 + jj;       /* global id του σημείου του Y */
-          double dist = nx[i] + ny[j0 + jj] + g[jj];
+          int64_t j = j0 + jj;                  /* τοπικός δείκτης στο Y */
+          int64_t gj = y_first + j;             /* global id */
+          double dist = nx[i] + ny[j] + g[jj];
           if (dist < 0) dist = 0;
 
           /* γραμμή: το y_j είναι υποψήφιος γείτονας του x_i */
           if (dist <= ei->d[KNN_K - 1] && gj != gi)      /* <=: ισοπαλία, αποφασίζει το id */
             insert(ei->d, ei->i, dist, gj);
 
-          /* στήλη: ΚΑΙ το x_i είναι υποψήφιος γείτονας του y_j (συμμετρία).
-           * Η σελίδα E[gj] μπορεί να είναι ξένου σημείου: ό,τι μάθουμε εδώ
-           * θα φτάσει στον κάτοχό του με το MPI_Reduce_scatter. */
-          if (both) {
-            knn_entry *ej = &E[gj];
+          /* στήλη: ΚΑΙ το x_i είναι υποψήφιος γείτονας του y_j (συμμετρία) */
+          if (colL) {
+            knn_entry *ej = &colL[j];
             if (dist <= ej->d[KNN_K - 1] && gj != gi)
               insert(ej->d, ej->i, dist, gi);
           }
@@ -72,6 +77,16 @@ void knn_block_sym(const double *X, const double *nx, int64_t m, int64_t x_first
       }
     }
   }
+}
+
+/* Part 2: οι σελίδες είναι σε ένα τετράδιο για ΟΛΑ τα n, με δείκτη το global
+ * id. Η σελίδα του σημείου i του X είναι η E[x_first + i]: αρκεί να δώσουμε
+ * στην knn_block_lists τα E + x_first και E + y_first. */
+void knn_block_sym(const double *X, const double *nx, int64_t m, int64_t x_first,
+                   const double *Y, const double *ny, int64_t c, int64_t y_first,
+                   int64_t d, knn_entry *E, int both, double *G) {
+  knn_block_lists(X, nx, m, x_first, Y, ny, c, y_first, d,
+                  E + x_first, both ? E + y_first : NULL, G);
 }
 
 /* Ο τύπος MPI μιας σελίδας. Το MPI πρέπει να ξέρει τι είναι μέσα σε μία
@@ -91,24 +106,29 @@ MPI_Datatype entry_type(void) {
   return T;
 }
 
-/* Ο τελεστής: το MPI τον καλεί με δύο πίνακες από *len σελίδες, in και
- * inout, και περιμένει στο inout το αποτέλεσμα: inout[e] = in[e] (+) inout[e].
+/* Η συγχώνευση (για τον τελεστή του MPI στο Part 2, και για την επιστροφή
+ * στο Part 3): δύο πίνακες από count σελίδες, in και
+ * io, και το αποτέλεσμα στο io: io[e] = in[e] (+) io[e].
  * Για κάθε σελίδα: συγχώνευση δύο ταξινομημένων λιστών (όπως στο merge
  * sort), αλλά σταματάμε στα πρώτα KNN_K. Ο ίδιος γείτονας δεν εμφανίζεται
  * και στις δύο λίστες: κάθε ζεύγος υπολογίστηκε από ΜΙΑ διεργασία. */
-static void merge(void *in_, void *inout_, int *len, MPI_Datatype *dt) {
-  (void)dt;
-  const knn_entry *in = in_;
-  knn_entry *io = inout_;
-  for (int e = 0; e < *len; e++) {
+void entries_merge(const knn_entry *in, knn_entry *io, int64_t count) {
+  for (int64_t e = 0; e < count; e++) {
     knn_entry r;
-    int a = 0, b = 0;                         /* a: θέση στο in, b: στο inout */
-    for (int t = 0; t < KNN_K; t++) {             /* a + b = t < KNN_K: ποτέ εκτός ορίων */
+    int a = 0, b = 0;                         /* a: θέση στο in, b: στο io */
+    for (int t = 0; t < KNN_K; t++) {         /* a + b = t < KNN_K: ποτέ εκτός ορίων */
       if (before(in[e].d[a], in[e].i[a], io[e].d[b], io[e].i[b])) { r.d[t] = in[e].d[a]; r.i[t] = in[e].i[a]; a++; }
-      else                          { r.d[t] = io[e].d[b]; r.i[t] = io[e].i[b]; b++; }
+      else                                                          { r.d[t] = io[e].d[b]; r.i[t] = io[e].i[b]; b++; }
     }
     io[e] = r;
   }
+}
+
+/* Η μορφή που θέλει το MPI για έναν δικό μας τελεστή: void*, και το πλήθος
+ * σε int*. Απλώς καλεί την entries_merge. */
+static void merge(void *in_, void *inout_, int *len, MPI_Datatype *dt) {
+  (void)dt;
+  entries_merge((const knn_entry *)in_, (knn_entry *)inout_, *len);
 }
 
 /* commute = 1: η συγχώνευση είναι αντιμεταθετική (και προσεταιριστική),

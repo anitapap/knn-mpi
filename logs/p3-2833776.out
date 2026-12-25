@@ -1,0 +1,75 @@
+job 2833776: 64 tasks x 2 cpus on cn36, thread 1, personal x 5
+# memory before output MB: min    47.5  avg    49.2  max    50.9  | others max    50.0  rank 0    50.9
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 5.2 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    13.878    13.879    13.880
+#   ring (until barrier)     13.874    13.874    13.874
+#     compute                13.545    13.696    13.858
+#     waiting (Waitall)       0.009     0.134     0.317
+#   return + merge            0.004     0.005     0.006
+2833776,0,personal,3,64,1,13.880,normal,0.317,13.858,256,13.545,13.696,0.009,0.134,13.874,0.006
+# memory at end        MB: min    47.9  avg    53.3  max   294.6  | others max    50.9  rank 0   294.6
+# memory before output MB: min    47.3  avg    49.3  max    50.9  | others max    50.2  rank 0    50.9
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 5.2 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    14.010    14.011    14.012
+#   ring (until barrier)     14.006    14.006    14.006
+#     compute                13.622    13.768    13.982
+#     waiting (Waitall)       0.010     0.159     0.381
+#   return + merge            0.004     0.005     0.005
+2833776,1,personal,3,64,1,14.012,normal,0.381,13.982,256,13.622,13.768,0.010,0.159,14.006,0.005
+# memory at end        MB: min    48.3  avg    53.5  max   295.5  | others max    51.9  rank 0   295.5
+# memory before output MB: min    47.4  avg    49.0  max    50.8  | others max    50.4  rank 0    50.8
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 5.2 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    13.912    13.913    13.913
+#   ring (until barrier)     13.908    13.908    13.908
+#     compute                13.563    13.701    13.855
+#     waiting (Waitall)       0.008     0.124     0.258
+#   return + merge            0.004     0.005     0.006
+2833776,2,personal,3,64,1,13.913,normal,0.258,13.855,256,13.563,13.701,0.008,0.124,13.908,0.006
+# memory at end        MB: min    47.8  avg    53.3  max   295.4  | others max    51.4  rank 0   295.4
+# memory before output MB: min    47.1  avg    49.1  max    50.4  | others max    50.1  rank 0    50.4
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 5.2 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    14.025    14.025    14.026
+#   ring (until barrier)     14.020    14.020    14.020
+#     compute                13.643    13.795    14.001
+#     waiting (Waitall)       0.008     0.156     0.337
+#   return + merge            0.005     0.005     0.006
+2833776,3,personal,3,64,1,14.026,normal,0.337,14.001,256,13.643,13.795,0.008,0.156,14.020,0.006
+# memory at end        MB: min    48.1  avg    53.3  max   294.0  | others max    51.1  rank 0   294.0
+# memory before output MB: min    47.4  avg    49.1  max    50.2  | others max    50.2  rank 0    49.6
+personal: n = 524288, d = 64, p = 64, checksum 1.1748293598e+07, idx 7570555617745
+point 0: neighbors 102165 113475 52618 ..., distances 2.058041 2.082215 2.139890 ...
+wrote /scratch/a/apapal/knn-personal-part3.mat
+# part 3, tile 256, thread 1, 33 steps, pages per process 5.2 MB (own + 2 travelling + back)
+#                             min       avg       max  (seconds, over 64 processes)
+#   total                    13.902    13.903    13.903
+#   ring (until barrier)     13.898    13.898    13.898
+#     compute                13.551    13.705    13.833
+#     waiting (Waitall)       0.008     0.139     0.344
+#   return + merge            0.004     0.005     0.005
+2833776,4,personal,3,64,1,13.903,normal,0.344,13.833,256,13.551,13.705,0.008,0.139,13.898,0.005
+# memory at end        MB: min    47.9  avg    53.3  max   294.1  | others max    51.9  rank 0   294.1
+JobID          NTasks    Elapsed     MaxRSS     AveRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2833776                 00:01:36                          RUNNING 
+2833776.bat+        1   00:01:36                          RUNNING 
+2833776.0          64   00:00:18      3076K    3147904  COMPLETED 
+2833776.1          64   00:00:19      3084K    3156160  COMPLETED 
+2833776.2          64   00:00:19      3076K    3149504  COMPLETED 
+2833776.3          64   00:00:18      3076K    3148032  COMPLETED 
+2833776.4          64   00:00:19      3076K    3147456  COMPLETED 

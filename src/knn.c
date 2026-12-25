@@ -20,6 +20,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <sys/resource.h>
 
 #define K   10
 #define AEM 11323
@@ -37,6 +38,26 @@ static void usage(int rank) {
   if (rank == 0)
     fprintf(stderr, "usage: knn mnist|sift1m|gist1m|personal|ties [-n N] [-m normal|comp|comm]\n");
   MPI_Abort(MPI_COMM_WORLD, 1);
+}
+
+/* Μνήμη: η μέγιστη (peak RSS) που έχει χρησιμοποιήσει ΜΕΧΡΙ ΤΩΡΑ η διεργασία,
+ * από το λειτουργικό (getrusage, σε KB στο Linux). Μετριέται ΜΕΣΑ στο
+ * πρόγραμμα, σε κάθε διεργασία, γιατί το sacct δειγματοληπτεί κάθε ~30 s
+ * (χάνει τα σύντομα steps) και δίνει μόνο τη χειρότερη διεργασία.
+ * Τυπώνει min / μέσο όρο / max σε όλες, το max ΧΩΡΙΣ τη 0 (μια "τυπική"
+ * διεργασία) και τη 0 (που κρατά επιπλέον την έξοδο). Περιέχει και τη
+ * μνήμη του MPI και του OpenBLAS, όχι μόνο τους δικούς μας πίνακες. */
+static void report_mem(const char *when, int rank, int p) {
+  struct rusage u;
+  getrusage(RUSAGE_SELF, &u);
+  double me = u.ru_maxrss / 1024.0, other = rank ? me : 0, mn, mx, sum, omx;
+  MPI_Reduce(&me,    &mn,  1, MPI_DOUBLE, MPI_MIN, 0, MPI_COMM_WORLD);
+  MPI_Reduce(&me,    &mx,  1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+  MPI_Reduce(&me,    &sum, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
+  MPI_Reduce(&other, &omx, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+  if (rank == 0)
+    printf("# memory %-13s MB: min %7.1f  avg %7.1f  max %7.1f  | others max %7.1f  rank 0 %7.1f\n",
+           when, mn, sum / p, mx, omx, me);
 }
 
 int main(int argc, char **argv) {
@@ -162,6 +183,7 @@ int main(int argc, char **argv) {
   MPI_Reduce(mine, mx,  3, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
   MPI_Reduce(mine, mn,  3, MPI_DOUBLE, MPI_MIN, 0, MPI_COMM_WORLD);
   MPI_Reduce(mine, sum, 3, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
+  report_mem("before output", rank, p);   /* ο αλγόριθμος μόνος του */
 
   /* 4. έξοδος: μόνο στο normal, αλλιώς οι λίστες δεν είναι σωστές */
   if (mode == NORMAL) {
@@ -222,6 +244,7 @@ int main(int argc, char **argv) {
   }
 
   free(X); free(nx); free(ny); free(cur); free(next); free(G); free(bd); free(bi);
+  report_mem("at end", rank, p);          /* + η έξοδος (μετρά στη 0) */
   MPI_Finalize();
   return 0;
 }
