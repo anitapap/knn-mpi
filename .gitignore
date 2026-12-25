@@ -9,3 +9,5 @@ src/tmp.csv
 src/*.out
 src/done/
 *.o
+starter/readdata
+starter/*.out
