@@ -173,6 +173,7 @@ def read_memory(dirs):
     rows, seen = [], set()
     for d in dirs:
         for f in sorted(glob.glob(os.path.join(d, "*.out"))):
+            if os.path.basename(f).startswith("test_"): continue   # τα tests έχουν μικρό n
             pending = None
             for line in open(f, errors="replace"):
                 m = MEM_RE.search(line)
