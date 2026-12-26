@@ -83,12 +83,7 @@ Values outside [0, 1] mean the run-to-run noise is larger than the communication
 
 | p | Part 1 | Part 2 | Part 3 |
 |---|---|---|---|
-| 1 |  |  | 0 |
-| 2 |  |  | 124 |
-| 3 |  |  | 121 |
-| 4 |  |  | 117 |
-| 7 |  |  | 115 |
-| 8 | 134 | 215 | 140 |
+| 8 | 134 | 215 | 166 |
 | 16 | 82 | 163 | 98 |
 | 32 | 56 | 142 | 66 |
 | 64 | 46 | 135 | 50 |
